@@ -351,8 +351,8 @@ export default function Panel() {
             <Select
               label={t(l, 'language')}
               value={l}
-              options={[{ value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'es', label: 'Español' }]}
-              onChange={(v) => set(lang, v === 'de' ? 'de' : v === 'es' ? 'es' : 'en')}
+              options={[{ value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'es', label: 'Español' }, { value: 'zh', label: '简体中文' }]}
+              onChange={(v) => set(lang, v === 'de' ? 'de' : v === 'es' ? 'es' : v === 'zh' ? 'zh' : 'en')}
             />
             {memory.length > 0 ? <Grid columns={1} gap="sm">{memory.map((r) => <Tile2 key={r.id} r={r} l={l} />)}</Grid> : null}
             <Heading level={3}>{t(l, 'toolsByCalls')}</Heading>

@@ -26,7 +26,7 @@
 | `src/usage.ts`, `src/totals.ts` | Zähler, Summen |
 | `src/store.ts` | Storage in Chunks |
 | `src/panel.tsx` | UI |
-| `src/i18n.ts` | Texte EN/DE/ES |
+| `src/i18n.ts` | Texte EN/DE/ES/ZH |
 | `src/protocol.ts` | Nachrichten Worker ↔ Panel |
 | `src/demo.ts` | Fake-Zahlen für Screenshots (Storage-Key `demo` = `true`) |
 | `assets/` | Cover und Screenshots (im Manifest und README referenziert) |
@@ -45,7 +45,7 @@ orca plugin dev load .   # Plugin lokal laden
 ## Konventionen
 
 - Alles auf Englisch: Code, Kommentare, Commits, README, UI-Basistexte. Ausnahme: deutsche UI-Texte in `i18n.ts` (echte Umlaute).
-- Neue UI-Texte immer in EN, DE und ES in `i18n.ts` (`es` ist als `typeof en` getypt, fehlende Keys fallen beim Compiler auf).
+- Neue UI-Texte immer in EN, DE, ES und ZH in `i18n.ts` (`de`, `es` und `zh` sind als `typeof en` getypt, fehlende Keys fallen beim Compiler auf).
 - Keine Co-Authored-By-Zeile in Commits. Commit und Push nur auf Zuruf.
 - Zu jeder Logik-Datei gehört eine `*.test.ts`. Neue Logik mit Test.
 - Versionsänderung: `orca-plugin.json` und README zusammen prüfen.

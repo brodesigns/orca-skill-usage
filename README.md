@@ -18,7 +18,7 @@ Every installed skill, MCP server and agent adds its description to the context 
 - **Knows what is gone:** entries that were used but are no longer installed are named (built-in, from a removed plugin, from a removed project) and sorted last. Orca's own skills are labeled as such.
 - **Numbers from day one:** it reads your existing session files, no waiting for data to build up.
 - **Facts only:** it never changes a file and never tells you what to delete.
-- **Three languages:** English, German and Spanish, switch in the **Other** tab.
+- **Four languages:** English, German, Spanish and Chinese, switch in the **Other** tab.
 
 ## See it
 
@@ -90,7 +90,7 @@ orca plugin test .
 orca plugin dev watch .
 ```
 
-Code in `src/`: `worker.ts` (hook, storage, import), `history.ts` (session import), `inventory.ts` (disk scan), `merge.ts` (inventory and usage), `usage.ts`, `store.ts`, `panel.tsx` (UI), `i18n.ts` (English, German and Spanish), `protocol.ts`, `demo.ts` (made-up numbers for screenshots: set the storage key `demo` to `true`). The picture cards in `assets/` are built with `tools/build-assets.py` from panel shots (see `CLAUDE.md`).
+Code in `src/`: `worker.ts` (hook, storage, import), `history.ts` (session import), `inventory.ts` (disk scan), `merge.ts` (inventory and usage), `usage.ts`, `store.ts`, `panel.tsx` (UI), `i18n.ts` (English, German, Spanish and Chinese), `protocol.ts`, `demo.ts` (made-up numbers for screenshots: set the storage key `demo` to `true`). The picture cards in `assets/` are built with `tools/build-assets.py` from panel shots (see `CLAUDE.md`).
 
 </details>
 
