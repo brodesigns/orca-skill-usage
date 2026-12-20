@@ -24,3 +24,15 @@ test('a long list is paged, and another sort starts again at the first page', as
   assert.ok(p.find({ text: '1–100 of 250' }))
   assert.deepEqual(p.errors, [])
 })
+
+test('Simplified Chinese can be selected and persists', async () => {
+  const p = await mount(panel, {
+    host: mockHost({ requests: { 'usage.get': base } }),
+    persisted: { plugin: { showTiles: false, tab: 'other' } }
+  })
+  await p.select({ label: 'Language' }, 'zh')
+  assert.ok(p.find({ text: '上下文占用' }))
+  assert.ok(p.find({ text: '其他' }))
+  assert.equal(p.persisted.plugin.lang, 'zh')
+  assert.deepEqual(p.errors, [])
+})

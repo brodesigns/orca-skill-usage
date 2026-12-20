@@ -1,6 +1,6 @@
 import { assert, test } from 'orca/testing'
 import { add, agentsIn, classify, countIn, dayOf, emptyStats, mergeStats, parseStats, projKey, prune } from './usage'
-import { agentName, agentNames, note, source, t } from './i18n'
+import { agentName, agentNames, dateLocale, note, source, t } from './i18n'
 
 const NOW = Date.parse('2026-11-09T12:00:00Z')
 const DAY = 86_400_000
@@ -69,7 +69,7 @@ test('evicts the rarest entries beyond the bucket limit', () => {
   assert.equal(Object.keys(s.skills).length <= 650, true)
 })
 
-test('translates codes in both languages', () => {
+test('translates codes in every language', () => {
   assert.equal(source('de', 'projects:3'), '3 Projekt(e)')
   assert.equal(source('en', 'projects:3'), '3 project(s)')
   assert.equal(source('es', 'projects:3'), '3 proyecto(s)')
@@ -87,6 +87,16 @@ test('translates codes in both languages', () => {
   assert.equal(t('es', 'unused'), 'sin usar')
   assert.equal(note('es', 'tools:2:a, b'), '2 herramienta(s) usadas: a, b')
   assert.equal(t('es', 'savingsHint', { n: 3 }), 'tokens en 3 entradas sin llamar en este periodo')
+  assert.equal(source('zh', 'projects:3'), '3 个项目')
+  assert.equal(source('zh', 'agents'), '共享 (.agents)')
+  assert.equal(note('zh', 'content:12', { total: '36', calls: '3' }), '调用时加载：每次约 12 tokens，3 次调用 ≈ 本周期 36 tokens')
+  assert.equal(note('zh', 'tools:2:a, b'), '使用了 2 个工具：a, b')
+  assert.equal(t('zh', 'unused'), '未使用')
+  assert.equal(t('zh', 'savingsHint', { n: 3 }), '本周期内未调用的 3 个条目占用的 tokens')
+  assert.equal(dateLocale('zh'), 'zh-CN')
+  assert.equal(dateLocale('de'), 'de-DE')
+  assert.equal(dateLocale('es'), 'es-ES')
+  assert.equal(dateLocale('en'), 'en-US')
 })
 
 test('names the AI behind an entry', () => {

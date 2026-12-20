@@ -29,6 +29,9 @@ export default defineCheck({
   // The same in German.
   de: plugin({ lang: 'de', showTiles: false, tab: 'skill' }),
   'de-overview': plugin({ lang: 'de' }),
+  // The same in Simplified Chinese.
+  zh: plugin({ lang: 'zh', showTiles: false, tab: 'skill' }),
+  'zh-overview': plugin({ lang: 'zh' }),
   // Orca refuses a render past 5000 nodes: the list draws a capped number of cards.
   large: { persisted: { plugin: { showTiles: false, tab: 'skill' } }, requests: { 'usage.get': () => many } }
 })
