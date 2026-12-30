@@ -266,7 +266,7 @@ async function scanOtherMemory(home: string): Promise<Item[]> {
   return out
 }
 
-const tag = (items: Base[], agents: string[]): Item[] => items.map((i) => ({ ...i, agents }))
+const tag = (items: Base[], agents: string[]): Item[] => items.map((i) => ({ ...i, agents: [...agents] }))
 
 /** Project folder name (as Claude Code derives it from the path) -> name of the folder, for projects registered in `~/.claude.json`. */
 export async function scanProjectNames(home: string = homedir()): Promise<Record<string, string>> {

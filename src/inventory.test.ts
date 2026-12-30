@@ -205,3 +205,57 @@ test('an entry installed for several AIs lists every AI', async () => {
     await rm(h, { recursive: true, force: true })
   }
 })
+
+for (const reverse of [false, true]) {
+  test(`ownership stays on the matched row (reverse=${reverse})`, async () => {
+    const h = await home()
+    try {
+      const project = join(h, 'project')
+      const other = join(h, 'other')
+      const projects = (reverse ? [other, project] : [project, other]).map((p) => [p, {}])
+      await writeFile(join(h, '.claude.json'), JSON.stringify({
+        projects: Object.fromEntries(projects), mcpServers: { both: {}, unique: {} }
+      }))
+      const add = async (root: string, which: string, shared: boolean) => {
+        const dir = shared === reverse ? 'a-' : 'z-'
+        await skill(join(root, 'skills'), dir + which, `name: ${which}\ndescription: test`)
+      }
+      const claude = join(h, '.claude')
+      const codex = join(h, '.codex')
+      const common = join(h, '.agents')
+      await add(claude, 'claude-only', false)
+      await add(claude, 'joint', true)
+      await add(codex, 'codex-only', false)
+      await add(codex, 'joint', true)
+      await add(codex, 'project-match', true)
+      await add(common, 'shared-only', false)
+      await add(common, 'joint', true)
+      await add(common, 'shared-match', true)
+      await add(join(project, '.claude'), 'project-match', true)
+      await add(join(project, '.claude'), 'shared-match', true)
+      await add(join(other, '.claude'), 'project-match', true)
+      await add(join(other, '.claude'), 'project-only', false)
+      await writeFile(join(codex, 'config.toml'), '[mcp_servers.both]\ncommand="example"\n')
+
+      const items = await scanInventory(h)
+      const one = (id: string) => {
+        const rows = items.filter((row) => row.id === id)
+        assert.equal(rows.length, 1)
+        return rows[0]
+      }
+      assert.deepEqual(one('codex-only').agents, ['codex'])
+      assert.deepEqual(one('claude-only').agents, ['claude'])
+      assert.deepEqual(one('shared-only').agents, ['agents'])
+      assert.deepEqual(one('joint').agents, ['claude', 'codex', 'agents'])
+      assert.deepEqual(one('project-match').agents, ['codex', 'claude'])
+      assert.deepEqual(one('shared-match').agents, ['agents', 'claude'])
+      assert.equal(one('project-match').scope, 'global')
+      assert.equal(one('project-only').scope, 'project')
+      assert.deepEqual(one('both').agents, ['claude', 'codex'])
+      assert.deepEqual(one('unique').agents, ['claude'])
+      assert.equal(one('joint').tokens, Math.ceil('joint: test'.length / 4))
+    } finally {
+      await rm(h, { recursive: true, force: true })
+    }
+  })
+}
